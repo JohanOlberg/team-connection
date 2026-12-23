@@ -31,3 +31,5 @@ See [Operational Updates documentation](apps/api/Modules/UpdatesConnection/Featu
 Next milestones: complete CRUD and persistence, introduce users and teams, implement acknowledgment tracking, build an interface and add automated tests.
 
 Team Connection is an independent product initiative using fictional examples. It is not an official product of, or affiliated with, any employer.
+
+See the [delivery roadmap and milestone completion criteria](docs/ROADMAP.md).

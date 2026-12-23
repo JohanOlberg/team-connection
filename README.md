@@ -1,43 +1,33 @@
-Team Connection
-A modular platform for better workplace communication and collaboration.
+# Team Connection — Operational communication
 
-Team Connection is a personal portfolio project exploring how software can make operational information easier to share, understand, and follow up on. The idea comes from everyday workplace challenges: important procedure changes can be scattered across messages, and it isn't always clear who has received or acknowledged an update.
+A modular workplace communication system designed to help organisations publish procedural changes and track acknowledgment. It is inspired by practical operational communication challenges: employees need a consistent way to receive new instructions, and managers need visibility of whether those updates have been understood.
 
-The platform is designed around independent business modules that can evolve over time while sharing common capabilities, such as users and organizational areas.
-Project status: Early development. The first module, Operational Updates, is being built. Features described as planned below are not yet implemented.
+**Current status:** initial implementation of the Operational Updates module. The application is not yet deployed or integrated with an employer's systems.
 
-Modules
-Operational Updates — in development
-A place for teams to publish changes to procedures, safety guidance, and operational instructions, with a planned acknowledgment workflow so managers can see which employees have confirmed reading an update.
+## Current implementation
 
-[Read the Operational Updates module documentation](./apps/api/Modules/UpdatesConnection/Feature/Domain/Entities/README.md)
-Future modules — ideas
-The modular approach also leaves room for features focused on sharing operational knowledge, collecting improvement suggestions, and supporting team communication. Their scope and implementation are not yet defined.
-Technology
-- Backend: C# and ASP.NET Core Web API (Controllers)
-- Frontend (planned): React and TypeScript
-- Database (planned): PostgreSQL
-- Architecture direction: Modular design, with ideas drawn from Clean Architecture, Domain-Driven Design (DDD), and feature-based organization
-The architecture is evolving as the project grows. These principles describe the direction of the project, not a claim that every pattern has already been implemented.
-Repository structure
-team-connection/
-├── apps/
-│   ├── api/          # ASP.NET Core Web API
-│   └── web/          # Planned React application
-└── README.md
-The repository may change as modules and shared components are introduced.
-Goals
-- Build a realistic, understandable workplace tool around a concrete problem.
-- Practice modern C# and ASP.NET Core alongside React and TypeScript.
-- Explore modular boundaries and maintainable application architecture.
-- Deliver a small working end-to-end feature before expanding the scope.
-Roadmap
-- [ ] Create and retrieve operational updates through the API
-- [ ] Add persistence
-- [ ] Build the first React interface
-- [ ] Introduce users and organizational groups
-- [ ] Implement employee acknowledgment tracking
-- [ ] Add authentication and authorization
-- [ ] Explore further modules
-About this project
-Team Connection is an independent learning and portfolio project. It uses fictional examples and is not an official product of, or affiliated with, any employer.
+- OperationalUpdate domain entity and status value object.
+- Application use cases for creating, updating and changing the status of operational updates.
+- Repository interface and ASP.NET Core controller/DTO structure.
+- Module-oriented directory structure.
+
+Persistence, authentication, user groups, employee acknowledgment tracking and a React interface are planned.
+
+## Technology and architectural decisions
+
+| Decision | Rationale |
+|---|---|
+| C# and ASP.NET Core Web API | Provide a structured HTTP backend suited to business workflows and typed domain rules. |
+| Modular business features | Keep operational updates separate from future communication modules, allowing each feature to evolve independently. |
+| Domain entity and status value object | Represent operational updates and their lifecycle explicitly rather than spreading state transitions across controllers. |
+| Application use cases and repository interface | Separate business workflows from data access and enable isolated testing as persistence is added. |
+| HTTP DTOs | Keep API representations separate from internal domain models. |
+| React and PostgreSQL (planned) | Provide a dedicated user interface and relational storage for acknowledgment and organizational relationships. |
+
+## Source and roadmap
+
+See [Operational Updates documentation](apps/api/Modules/UpdatesConnection/Feature/README.md) and [API source](apps/api).
+
+Next milestones: complete CRUD and persistence, introduce users and teams, implement acknowledgment tracking, build an interface and add automated tests.
+
+Team Connection is an independent product initiative using fictional examples. It is not an official product of, or affiliated with, any employer.
